@@ -6,9 +6,21 @@
 <meta name="robots" content="noindex,nofollow">
 <title>POCAVERSE 관리자</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b10;color:#fff;font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif}.b{text-align:center;padding:32px}h1{font-size:22px;margin:0 0 10px}p{color:#aaa;font-size:14px;margin:0 0 22px}a{display:inline-block;background:#d6ff3a;color:#0b0b10;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:12px}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://kpoppoca.com/css/admin.css?v=s22">
+<style>.qonly .top .alogo{color:var(--t1,#111)}.qonly .top .alogo .lg-mark{height:18px}</style>
 </head>
-<body><div class="b"><h1>POCAVERSE 관리자</h1><p>견적서 · 거래처 · 품목 관리</p><a id="go" href="https://kpoppoca.com/quote-admin.html">관리자 로그인</a></div>
-<script>fetch('https://kpoppoca.com/api/quote.php?pub=1').then(r=>{ if(r.headers.get('access-control-allow-origin')) location.replace('https://kpoppoca.com/quote-admin.html'); }).catch(()=>{});</script>
+<body>
+<div id="root"><div class="alogin"><div class="muted">불러오는 중…</div></div></div>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer"></aside>
+<div class="toast" id="toast"></div>
+<!-- 화면만 여기(깃허브)에 있어요. 자료는 로그인한 뒤 kpoppoca.com API 에서 받아요. -->
+<script>if(location.protocol==='http:'&&/pocaverse\.com$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.hash);window.PVQ_BASE='https://kpoppoca.com/';window.PVA_API='https://kpoppoca.com/api/';</script>
+<script src="https://kpoppoca.com/js/quote-doc.js?v=s22"></script>
+<script src="https://kpoppoca.com/js/prop-doc.js?v=s22"></script>
+<script src="https://kpoppoca.com/js/qadmin.js?v=s22"></script>
+<script>if(!window.PVQA)document.getElementById('root').innerHTML='<div class="alogin"><div class="alogin-box" style="text-align:center"><h2 style="margin:0 0 16px">POCAVERSE 관리자</h2><a class="btn btn-ink" style="display:inline-flex;height:46px;padding:0 24px;align-items:center" href="https://kpoppoca.com/quote-admin.html">관리자 로그인</a></div></div>';</script>
 </body>
 </html>
