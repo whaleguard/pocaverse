@@ -300,6 +300,31 @@
   </div>
 </section>
 
+<!-- ================= NOTICE (관리자 「홈페이지 공지」에서 씀) ================= -->
+<section class="sec" id="notice" hidden style="padding-bottom:0">
+  <div class="wrap">
+    <span class="eyebrow dark">Notice</span>
+    <h2 class="h-lg kw" id="nt-h" style="margin:14px 0 28px">공지사항</h2>
+    <div id="nt-list"></div>
+  </div>
+</section>
+<style>#nt-list{border-top:2px solid currentColor}#nt-list details{border-bottom:1px solid rgba(127,127,140,.25)}#nt-list summary{list-style:none;cursor:pointer;display:flex;gap:18px;align-items:baseline;padding:20px 4px;font-size:17px;font-weight:700}#nt-list summary::-webkit-details-marker{display:none}#nt-list summary time{font-size:13px;font-weight:500;opacity:.55;min-width:92px}#nt-list summary .pin{font-size:12px;background:var(--lime,#d6ff3a);color:#0b0b10;padding:2px 8px;border-radius:99px}#nt-list .bd{padding:0 4px 22px 114px;line-height:1.75;white-space:pre-line;opacity:.85}@media(max-width:640px){#nt-list summary{flex-wrap:wrap;gap:6px 12px;font-size:15px}#nt-list .bd{padding-left:4px}}</style>
+<script>
+(function(){
+  var API='https://kpoppoca.com/api/quote.php?notices=1', data=null;
+  var H={ko:'공지사항',en:'Notice',ja:'お知らせ',zh:'公告',vi:'Thông báo'};
+  function lg(){ var l=(document.documentElement.lang||'ko').slice(0,2); return H[l]?l:'ko'; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function draw(){ if(!data||!data.length) return; var l=lg(), box=document.getElementById('nt-list');
+    document.getElementById('nt-h').textContent=H[l];
+    box.innerHTML=data.map(function(n,i){ var tt=n.title[l]||n.title.ko, bd=(n.body&&(n.body[l]||n.body.ko))||'';
+      return '<details'+(i===0&&n.pin?' open':'')+'><summary><time>'+esc(n.date)+'</time>'+(n.pin?'<span class="pin">PIN</span>':'')+'<span>'+esc(tt)+'</span></summary>'+(bd?'<div class="bd">'+esc(bd)+'</div>':'')+'</details>'; }).join('');
+    document.getElementById('notice').hidden=false; }
+  fetch(API).then(function(r){return r.json()}).then(function(j){ if(j&&j.ok){ data=j.list; draw(); } }).catch(function(){});
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+
 <!-- ================= CONTACT ================= -->
 <section class="sec contact" id="contact">
   <div class="wrap">
