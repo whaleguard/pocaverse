@@ -466,3 +466,5 @@ html[lang="ja"] .h-xl,html[lang="ja"] .h-lg,html[lang="zh-CN"] .h-xl,html[lang="
 html[lang="ja"] .hero h1,html[lang="zh-CN"] .hero h1{font-size:clamp(34px,5.2vw,76px);line-height:1.12}
 html[lang="ja"] .h-lg,html[lang="zh-CN"] .h-lg{font-size:clamp(28px,3.8vw,52px);line-height:1.2}
 html[lang="en"] .hero h1{font-size:clamp(38px,5.6vw,82px)}
+/* 휴대폰 큰 글자: 맨 위 띠가 두 줄로 늘어나 로고를 덮지 않게 */
+.topbar{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
