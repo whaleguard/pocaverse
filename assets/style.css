@@ -466,3 +466,25 @@ html[lang="ja"] .h-xl,html[lang="ja"] .h-lg,html[lang="zh-CN"] .h-xl,html[lang="
 html[lang="ja"] .hero h1,html[lang="zh-CN"] .hero h1{font-size:clamp(34px,5.2vw,76px);line-height:1.12}
 html[lang="ja"] .h-lg,html[lang="zh-CN"] .h-lg{font-size:clamp(28px,3.8vw,52px);line-height:1.2}
 html[lang="en"] .hero h1{font-size:clamp(38px,5.6vw,82px)}
+
+/* ---------- 2027-01-02 휴대폰: 글자를 크게 쓰는 기기(130~200%)·좁은 화면·외국어에서 잘리거나 겹치지 않게 ---------- */
+@media (max-width:1024px){
+  /* 위 띠가 두세 줄이 돼도 머리 메뉴를 덮지 않게: 띠 바로 아래에서 시작해 따라 내려옴 */
+  .header,.header.scrolled{position:sticky;top:0}
+  .header{margin-bottom:-76px}
+  .header .bar{height:auto;min-height:76px}
+  body{overflow-wrap:anywhere}
+  .hero-inner,.sec-head,.brand-grid,.machine-grid,.pc-top-grid,.partner-row,.contact-card{grid-template-columns:minmax(0,1fr)}
+  .btn{height:auto;min-height:54px;padding-top:10px;padding-bottom:10px;white-space:normal;text-align:center;line-height:1.3;max-width:100%}
+  .tag{height:auto;min-height:32px;padding-top:4px;padding-bottom:4px}
+  .drawer{padding-top:150px}
+  .logo{min-width:0;flex-shrink:1}.burger{flex:none}
+}
+@media (max-width:720px){
+  .header{margin-bottom:-64px}.header .bar{min-height:64px}
+  .hero-foot .wrap,.values,.biz,.feats,.bento,.spaces,.form{grid-template-columns:minmax(0,1fr)}
+  .steps,.ft-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pc,.pc *,.machine-visual .panel,.machine-visual .panel *{overflow-wrap:normal!important}
+  .pc .pc-no,.pc .pc-top span{white-space:nowrap}
+  .footer,footer{padding-bottom:76px}   /* 맨 아래에서 「위로」 단추가 저작권 글을 가리지 않게 */
+}
